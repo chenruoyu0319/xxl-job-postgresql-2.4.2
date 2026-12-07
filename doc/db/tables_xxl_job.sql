@@ -1,6 +1,9 @@
 #
 # XXL-JOB
 # Copyright (c) 2015-present, xuxueli.
+#
+# 【LEGACY / 已废弃】本文件为 MySQL 版原始建表脚本，仅作历史对照保留，当前分支不再使用。
+# 本分支（xxl-job-postgresql-2.4.2）已完成 PostgreSQL 适配，请使用同目录下的 tables_xxl_job_pg.sql。
 
 CREATE database if NOT EXISTS `xxl_job` default character set utf8mb4 collate utf8mb4_unicode_ci;
 use `xxl_job`;

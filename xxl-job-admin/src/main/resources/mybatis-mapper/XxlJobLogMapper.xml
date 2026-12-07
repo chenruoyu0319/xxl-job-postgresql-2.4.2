@@ -74,7 +74,7 @@
 				AND t.handle_code = 0
 			</if>
 		</trim>
-		ORDER BY t.trigger_time DESC
+		ORDER BY t.trigger_time DESC NULLS LAST
 		LIMIT #{pagesize} OFFSET #{offset}
 	</select>
 	
@@ -131,9 +131,6 @@
 			#{triggerCode},
 			#{handleCode}
 		);
-		<!--<selectKey resultType="java.lang.Integer" order="AFTER" keyProperty="id">
-			SELECT LAST_INSERT_ID() 
-		</selectKey>-->
 	</insert>
 
 	<update id="updateTriggerInfo" >
@@ -178,9 +175,9 @@
 
     <select id="findLogReport" resultType="java.util.Map" >
 		SELECT
-			COUNT(handle_code) triggerDayCount,
-			SUM(CASE WHEN (trigger_code in (0, 200) and handle_code = 0) then 1 else 0 end) as triggerDayCountRunning,
-			SUM(CASE WHEN handle_code = 200 then 1 else 0 end) as triggerDayCountSuc
+			COUNT(handle_code) AS "triggerDayCount",
+			SUM(CASE WHEN (trigger_code in (0, 200) and handle_code = 0) then 1 else 0 end) AS "triggerDayCountRunning",
+			SUM(CASE WHEN handle_code = 200 then 1 else 0 end) AS "triggerDayCountSuc"
 		FROM xxl_job_log
 		WHERE trigger_time BETWEEN #{from} and #{to}
     </select>
@@ -209,7 +206,7 @@
 						AND t.job_id = #{jobId}
 					</if>
 				</trim>
-				ORDER BY t.trigger_time desc
+				ORDER BY t.trigger_time DESC NULLS LAST
 				LIMIT #{clearBeforeNum}
 				) t1
 				)

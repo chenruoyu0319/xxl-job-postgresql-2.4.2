@@ -24,7 +24,7 @@
 		FROM xxl_job_user AS t
 		<trim prefix="WHERE" prefixOverrides="AND | OR" >
 			<if test="username != null and username != ''">
-				AND t.username like CONCAT('%', #{username}, '%')
+				AND t.username ILIKE CONCAT('%', #{username}, '%')
 			</if>
 			<if test="role gt -1">
 				AND t.role = #{role}
@@ -39,7 +39,7 @@
 		FROM xxl_job_user AS t
 		<trim prefix="WHERE" prefixOverrides="AND | OR" >
 			<if test="username != null and username != ''">
-				AND t.username like CONCAT('%', #{username}, '%')
+				AND t.username ILIKE CONCAT('%', #{username}, '%')
 			</if>
 			<if test="role gt -1">
 				AND t.role = #{role}
