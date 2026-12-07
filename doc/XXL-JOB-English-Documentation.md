@@ -374,7 +374,7 @@ Source repository address | Release Download
 - Servlet/JSP Spec：3.1/2.3
 - Tomcat：8.5.x/Jetty9.2.x
 - Spring-boot：1.5.x/Spring4.x
-- Mysql：5.6+
+- PostgreSQL：12+
 - Maven：3+
 
 
@@ -385,11 +385,11 @@ Please download project source code，get db scripts and execute, it will genera
 
 The relative path of db scripts is as follows:
 
-    /xxl-job/doc/db/tables_xxl_job.sql
+    /xxl-job/doc/db/tables_xxl_job_pg.sql
 
-The xxl-job-admin can be deployed as a cluster,all nodes of the cluster must connect to the same mysql instance.
+The xxl-job-admin can be deployed as a cluster,all nodes of the cluster must connect to the same PostgreSQL instance.
 
-If mysql instances is deployed in master-slave mode,all nodes of the cluster must connect to master instace.
+If PostgreSQL instances is deployed in master-slave mode,all nodes of the cluster must connect to master instace.
 
 ### 2.2 Compile
 Source code is organized by maven,unzip it and structure is as follows:
@@ -414,10 +414,10 @@ Configure file’s path of schedule center is as follows:
 The concrete contet describe as follows:
 
     ### JDBC connection info of schedule center：keep Consistent with chapter 2.1
-    xxl.job.db.driverClass=com.mysql.jdbc.Driver
-    xxl.job.db.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    xxl.job.db.user=root
-    xxl.job.db.password=root_pwd
+    xxl.job.db.driverClass=org.postgresql.Driver
+    xxl.job.db.url=jdbc:postgresql://127.0.0.1:5432/xxl_job?currentSchema=public&ssl=false
+    xxl.job.db.user=postgres
+    xxl.job.db.password=postgres_pwd
     
     ### Alarm mailbox
     xxl.job.mail.host=smtp.163.com
@@ -1013,7 +1013,7 @@ The scheduling center API service requests reference code：com.xxl.job.adminbiz
 **【since V1.1.x，XXL-JOB was used by company hiring me，alias Ferrari inner company，the latest version is recommended for new project】**
 - 1、simple:support CRUD operation through Web page, simple and one minute to get started;
 - 2、dynamic:support dynamic update task status,pause/recover task and effective in real time;
-- 3、service HA:task info stored in mysql, Job service support cluster to make sure service HA;
+- 3、service HA:task info stored in PostgreSQL, Job service support cluster to make sure service HA;
 - 4、task HA:when some Job services hangs up, tasks will be assigned to some other alive machines, if all nodes of the cluster hangs up,  it will  compensate for the execution of lost task when restart;
 - 5、one task instance will only be executed on one executor;
 - 6、task is executed serially;

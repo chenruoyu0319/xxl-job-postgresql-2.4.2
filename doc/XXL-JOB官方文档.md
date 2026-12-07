@@ -809,7 +809,7 @@ XXL-JOB是一个分布式任务调度平台，其核心设计目标是开发迅�
 ### 1.6 环境
 - Maven3+
 - Jdk1.8+
-- Mysql8.0+
+- PostgreSQL12+
 
 
 ## 二、快速入门
@@ -819,11 +819,11 @@ XXL-JOB是一个分布式任务调度平台，其核心设计目标是开发迅�
 
 "调度数据库初始化SQL脚本" 位置为:
 
-    /xxl-job/doc/db/tables_xxl_job.sql
+    /xxl-job/doc/db/tables_xxl_job_pg.sql
 
-调度中心支持集群部署，集群情况下各节点务必连接同一个mysql实例;
+调度中心支持集群部署，集群情况下各节点务必连接同一个PostgreSQL实例;
 
-如果mysql做主从,调度中心集群节点务必强制走主库;
+如果PostgreSQL做主从,调度中心集群节点务必强制走主库;
 
 ### 2.2 编译源码
 解压源码,按照maven格式将源码导入IDE, 使用maven进行编译即可，源码结构如下：
@@ -849,10 +849,10 @@ XXL-JOB是一个分布式任务调度平台，其核心设计目标是开发迅�
 调度中心配置内容说明：
 
     ### 调度中心JDBC链接：链接地址请保持和 2.1章节 所创建的调度数据库的地址一致
-    spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
-    spring.datasource.username=root
-    spring.datasource.password=root_pwd
-    spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+    spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/xxl_job?currentSchema=public&ssl=false
+    spring.datasource.username=postgres
+    spring.datasource.password=postgres_pwd
+    spring.datasource.driver-class-name=org.postgresql.Driver
     
     ### 报警邮箱
     spring.mail.host=smtp.qq.com
@@ -912,11 +912,11 @@ docker pull xuxueli/xxl-job-admin
 
 ```
 /**
-* 如需自定义 mysql 等配置，可通过 "-e PARAMS" 指定，参数格式 PARAMS="--key=value  --key2=value2" ；
+* 如需自定义 PostgreSQL 等配置，可通过 "-e PARAMS" 指定，参数格式 PARAMS="--key=value  --key2=value2" ；
 * 配置项参考文件：/xxl-job/xxl-job-admin/src/main/resources/application.properties
 * 如需自定义 JVM内存参数 等配置，可通过 "-e JAVA_OPTS" 指定，参数格式 JAVA_OPTS="-Xmx512m" ；
 */
-docker run -e PARAMS="--spring.datasource.url=jdbc:mysql://127.0.0.1:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai" -p 8080:8080 -v /tmp:/data/applogs --name xxl-job-admin  -d xuxueli/xxl-job-admin:{指定版本}
+docker run -e PARAMS="--spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/xxl_job?currentSchema=public&ssl=false" -p 8080:8080 -v /tmp:/data/applogs --name xxl-job-admin  -d xuxueli/xxl-job-admin:{指定版本}
 ```
 
 
@@ -1391,7 +1391,7 @@ XXL-JOB最终选择自研调度组件（早期调度组件基于Quartz）；一�
 XXL-JOB中“调度模块”和“任务模块”完全解耦，调度模块进行任务调度时，将会解析不同的任务参数发起远程调用，调用各自的远程执行器服务。这种调用模型类似RPC调用，调度中心提供调用代理的功能，而执行器提供远程服务的功能。
 
 #### 5.4.3 调度中心HA（集群）
-基于数据库的集群方案，数据库选用Mysql；集群分布式并发环境中进行定时任务调度时，会在各个节点会上报任务，存到数据库中，执行时会从数据库中取出触发器来执行，如果触发器的名称和执行时间相同，则只有一个节点去执行此任务。
+基于数据库的集群方案，数据库选用PostgreSQL；集群分布式并发环境中进行定时任务调度时，会在各个节点会上报任务，存到数据库中，执行时会从数据库中取出触发器来执行，如果触发器的名称和执行时间相同，则只有一个节点去执行此任务。
 
 #### 5.4.4 调度线程池
 调度采用线程池方式实现，避免单线程因阻塞而引起任务调度延迟。
@@ -1888,7 +1888,7 @@ Header：
 **【于V1.1.x版本，XXL-JOB正式应用于我司，内部定制别名为 “Ferrari”，新接入应用推荐使用最新版本】**
 - 1、简单：支持通过Web页面对任务进行CRUD操作，操作简单，一分钟上手；
 - 2、动态：支持动态修改任务状态，动态暂停/恢复任务，即时生效；
-- 3、服务HA：任务信息持久化到mysql中，Job服务天然支持集群，保证服务HA；
+- 3、服务HA：任务信息持久化到PostgreSQL中，Job服务天然支持集群，保证服务HA；
 - 4、任务HA：某台Job服务挂掉，任务会平滑分配给其他的某一台存活服务，即使所有服务挂掉，重启时或补偿执行丢失任务；
 - 5、一个任务只会在其中一台服务器上执行；
 - 6、任务串行执行；
