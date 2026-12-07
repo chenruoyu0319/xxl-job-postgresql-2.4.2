@@ -1,0 +1,21 @@
+# 构建上下文忽略清单
+# 用于 docker build 时减小上下文体积并避免把本地产物/隐私文件带进镜像
+
+.git
+.gitattributes
+.github
+.idea
+*.iml
+.classpath
+.project
+.DS_Store
+
+**/target
+target
+
+logs
+*.log
+.env
+
+doc/images
+doc/*.key

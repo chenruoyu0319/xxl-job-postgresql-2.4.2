@@ -5,3 +5,7 @@
 target/
 .DS_Store
 .gitattributes
+
+# docker local env & runtime logs
+.env
+logs/

@@ -919,6 +919,21 @@ docker pull xuxueli/xxl-job-admin
 docker run -e PARAMS="--spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/xxl_job?currentSchema=public&ssl=false" -p 8080:8080 -v /tmp:/data/applogs --name xxl-job-admin  -d xuxueli/xxl-job-admin:{指定版本}
 ```
 
+- 本仓库（PostgreSQL 版）容器化脚本
+
+```
+/**
+* 本分支提供自包含的构建与编排脚本，宿主机无需安装 JDK / Maven：
+*   1) 构建调度中心镜像：docker build -t xxl-job-postgresql-admin:2.4.2 .
+*   2) 一键启动「PostgreSQL + 调度中心」：cp .env.example .env && docker compose up -d --build
+*      首次启动自动执行 doc/db/tables_xxl_job_pg.sql，完成建表与初始化数据；
+*      默认访问地址 http://127.0.0.1:8080/xxl-job-admin ，账号 admin/123456（登录后请立即修改）；
+*   3) 数据库密码通过环境变量 XXL_JOB_DB_PASSWORD 注入，不落明文配置；
+*   4) 容器内连接数据库须使用 compose 服务名 postgres:5432，127.0.0.1 仅适用于本地直接运行 jar；
+* 详细说明见：doc/Docker部署说明.md
+*/
+```
+
 
 ### 2.4 配置部署“执行器项目”
 

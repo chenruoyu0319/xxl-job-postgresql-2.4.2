@@ -26,7 +26,7 @@
 | 操作系统 | Windows 11 (Build 26100) | 本地验证环境 |
 | JDK | OpenJDK 1.8.0_432 | 与项目 `maven.compiler.source/target=1.8` 一致 |
 | 构建工具 | Maven（`mvn -pl xxl-job-admin -am -Dmaven.test.skip=true clean package`） | 打包成功 |
-| PostgreSQL | 17.x，端口 15432，库 `xxl_job`，schema `public` | 真实实例，非内存库 |
+| PostgreSQL | 17.x，`127.0.0.1:5432`，库 `xxl_job`，schema `public` | 真实实例（本地实例），非内存库 |
 | 应用 | `xxl-job-admin-2.4.2.jar`，端口 8080，context-path `/xxl-job-admin` | Spring Boot 2.7.18 |
 | JDBC 驱动 | `org.postgresql:postgresql:42.7.4` | jar 内仅此一个数据库驱动 |
 | 数据库凭据 | `postgres` / `${XXL_JOB_DB_PASSWORD}` | 密码通过环境变量注入，见 9.1 |
